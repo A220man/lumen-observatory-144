@@ -20,6 +20,7 @@ class ExecutionUpdate(BaseModel):
 
 
 class ExecutionLogBase(BaseModel):
+    log_metadata: Optional[Dict[str, Any]] = Field(default=None, description="Optional metadata key-value pairs")
     level: str = Field(..., pattern="^(info|warning|error|debug)$")
     message: str
     details: Optional[Dict[str, Any]] = None
