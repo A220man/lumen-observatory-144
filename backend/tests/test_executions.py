@@ -214,14 +214,14 @@ async def test_add_execution_log(client: AsyncClient):
     log_payload = {
         "level": "info",
         "message": "Test log entry",
-        "metadata": {"key": "value"},
+        "log_metadata": {"key": "value"},
     }
     response = await client.post(f"/api/v1/executions/{exec_id}/logs", json=log_payload)
     assert response.status_code == 201
     data = response.json()
     assert data["level"] == "info"
     assert data["message"] == "Test log entry"
-    assert data["metadata"] == {"key": "value"}
+    assert data["log_metadata"] == {"key": "value"}
     assert data["execution_id"] == exec_id
     assert "id" in data
     assert "timestamp" in data

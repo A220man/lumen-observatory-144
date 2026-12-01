@@ -155,6 +155,7 @@ async def add_execution_log(
         level=payload.level,
         message=payload.message,
         details=payload.details,
+        log_metadata=payload.log_metadata,
     )
     db.add(log)
     await db.commit()

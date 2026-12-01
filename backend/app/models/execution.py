@@ -47,6 +47,7 @@ class ExecutionLog(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     execution_id = Column(UUID(as_uuid=True), ForeignKey("executions.id", ondelete="CASCADE"), nullable=False, index=True)
     level = Column(String(20), nullable=False)  # info, warning, error, debug
+    log_metadata = Column(JSON, nullable=True, default=None)
     message = Column(Text, nullable=False)
     details = Column(JSON, nullable=True)
     timestamp = Column(DateTime, default=datetime.utcnow, nullable=False)
