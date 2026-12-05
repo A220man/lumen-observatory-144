@@ -54,7 +54,7 @@
     {
       "id": "agent-execution",
       "title": "Agent Execution Engine",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Run agent with input payload",
         "Stream execution logs",
@@ -69,7 +69,7 @@
         "backend/app/models/__init__.py"
       ],
       "tests": [
-        "backend: execution CRUD tests pass (pending)"
+        "backend: all 14 execution tests pass (incl. agent-identity run test)"
       ]
     },
     {

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.0 — work-in-progress checkpoint
+
+### Changed
+- `POST /api/v1/executions/{id}/run` now loads the owning agent and reports its identity
+  (`agent_id`, `agent_name`, `agent_version`) plus the original `input` in `output_payload`.
+- Start/finish execution log entries now carry `details` with agent id/name/version.
+
+### Added
+- `test_run_execution_reports_agent_identity` covering agent-aware run output and log details.
+
+### Verified
+- `backend`: 27/27 tests pass (14 execution, 11 agent, 2 health).
+
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.

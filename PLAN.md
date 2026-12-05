@@ -37,7 +37,7 @@ Tests: `backend: all 11 agent CRUD tests pass`
 
 ### agent-execution — Agent Execution Engine
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Run agent with input payload
@@ -46,7 +46,7 @@ Acceptance:
 
 Implementation: `backend/app/models/execution.py`, `backend/app/schemas/execution.py`, `backend/app/api/executions.py`, `backend/app/api/__init__.py`, `backend/app/db/__init__.py`, `backend/app/models/__init__.py`
 
-Tests: `backend: execution CRUD tests pass (pending)`
+Tests: `backend: all 14 execution tests pass (incl. agent-identity run test)`
 
 ### workspace-management — Workspace & Project Management
 

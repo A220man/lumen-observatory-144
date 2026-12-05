@@ -283,10 +283,12 @@ async def test_run_execution(client: AsyncClient):
     response = await client.post(f"/api/v1/executions/{exec_id}/run")
     assert response.status_code == 200
     data = response.json()
-    # Verify execution completed and has output
+    # Verify execution completed and has agent-aware output
     assert data["status"] == ExecutionStatus.COMPLETED
     assert "output_payload" in data
-    assert data["output_payload"]["result"] == "Processed {'query': 'test'}"
+    assert data["output_payload"]["agent_id"] == agent_id
+    assert data["output_payload"]["agent_name"] == "Run Agent"
+    assert data["output_payload"]["input"] == {"query": "test"}
     # Verify logs were added (through get logs endpoint)
     logs_resp = await client.get(f"/api/v1/executions/{exec_id}/logs")
     assert logs_resp.status_code == 200
@@ -294,3 +296,30 @@ async def test_run_execution(client: AsyncClient):
     assert len(logs) >= 2
     assert any(log["message"] == "Agent execution started" for log in logs)
     assert any(log["message"] == "Agent execution completed" for log in logs)
+
+
+@pytest.mark.asyncio
+async def test_run_execution_reports_agent_identity(client: AsyncClient):
+    agent_payload = {"name": "Identity Agent", "version": "2.3.4", "config": {"model": "synthetic"}}
+    agent_resp = await client.post("/api/v1/agents", json=agent_payload)
+    assert agent_resp.status_code == 201
+    agent_id = agent_resp.json()["id"]
+
+    exec_resp = await client.post(
+        "/api/v1/executions",
+        json={"agent_id": agent_id, "input_payload": {"task": "summarize"}},
+    )
+    exec_id = exec_resp.json()["id"]
+
+    run_resp = await client.post(f"/api/v1/executions/{exec_id}/run")
+    assert run_resp.status_code == 200
+    out = run_resp.json()["output_payload"]
+    assert out["agent_id"] == agent_id
+    assert out["agent_name"] == "Identity Agent"
+    assert out["agent_version"] == "2.3.4"
+    assert out["input"] == {"task": "summarize"}
+
+    logs = (await client.get(f"/api/v1/executions/{exec_id}/logs")).json()
+    start = next(log for log in logs if log["message"] == "Agent execution started")
+    assert start["details"]["agent_id"] == agent_id
+    assert start["details"]["agent_name"] == "Identity Agent"
