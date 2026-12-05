@@ -202,32 +202,49 @@ async def run_execution(
             status_code=status.HTTP_409_CONFLICT,
             detail=f"Execution already in status {execution.status}",
         )
-    # Simulate execution
+
+    # Load the agent that owns this execution so the run reflects real config.
+    agent_result = await db.execute(select(Agent).where(Agent.id == execution.agent_id))
+    agent = agent_result.scalar_one_or_none()
+    if not agent:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Agent not found",
+        )
+
     execution.status = ExecutionStatus.RUNNING
     execution.started_at = datetime.utcnow()
     db.add(execution)
     await db.commit()
     await db.refresh(execution)
-    # Add start log
+
     start_log = ExecutionLog(
         execution_id=execution_id,
         level="info",
         message="Agent execution started",
+        details={"agent_id": str(agent.id), "agent_name": agent.name, "agent_version": agent.version},
     )
     db.add(start_log)
     await db.commit()
-    # Simulate work (e.g., processing input payload)
+
+    # Simulate work (e.g., processing input payload).
     await asyncio.sleep(0.5)
-    # Update execution with output and finish status
+
     execution.status = ExecutionStatus.COMPLETED
-    execution.output_payload = {"result": f"Processed {execution.input_payload}"}
+    execution.output_payload = {
+        "agent_id": str(agent.id),
+        "agent_name": agent.name,
+        "agent_version": agent.version,
+        "input": execution.input_payload,
+    }
     execution.completed_at = datetime.utcnow()
     db.add(execution)
-    # Add finish log
+
     finish_log = ExecutionLog(
         execution_id=execution_id,
         level="info",
         message="Agent execution completed",
+        details={"agent_id": str(agent.id), "agent_name": agent.name},
     )
     db.add(finish_log)
     await db.commit()
