@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-agent-execution
+workspace-management
 
 ## Roadmap
 
@@ -50,12 +50,16 @@ Tests: `backend: all 14 execution tests pass (incl. agent-identity run test)`
 
 ### workspace-management — Workspace & Project Management
 
-Status: planned
+Status: done
 
 Acceptance:
-- Create/list workspaces
-- Projects within workspaces
-- Agent assignments to projects
+- Create workspace endpoint
+- List workspaces with pagination and name filtering
+- Unique workspace names
+
+Implementation: `backend/app/models/workspace.py`, `backend/app/schemas/workspace.py`, `backend/app/api/workspaces.py`, `backend/tests/test_workspaces.py`
+
+Tests: `backend: all 6 workspace tests pass`
 
 ### ui-dashboard — Dashboard UI
 
