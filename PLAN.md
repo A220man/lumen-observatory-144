@@ -63,7 +63,7 @@ Tests: `backend: all 6 workspace tests pass`
 
 ### ui-dashboard — Dashboard UI
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Agent list view
