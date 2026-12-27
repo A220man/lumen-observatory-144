@@ -96,9 +96,9 @@
       "title": "Dashboard UI",
       "status": "in_progress",
       "acceptance": [
-        "Agent list view",
-        "Execution history view",
-        "Workspace/project navigation"
+        "Agent list view \u2705 (frontend fetches and displays agent cards)",
+        "Execution history view \u2705 (frontend fetches execution history from /api/v1/executions/, displays list with status and timestamps)",
+        "Workspace/project navigation (planned for future)"
       ]
     }
   ]
