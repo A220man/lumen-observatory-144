@@ -1,6 +1,6 @@
 # Lumen Observatory 144 — Ryan Vo
 
-Current version: `1.11.0`.
+Current version: `1.12.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
@@ -71,10 +71,12 @@ lumen-observatory-144/
 ## Features (Roadmap)
 
 - [x] Project skeleton with FastAPI + React
-- [ ] Agent Registry CRUD API
-- [ ] Agent Execution Engine
-- [ ] Workspace & Project Management
-- [ ] Dashboard UI
+- [x] Agent Registry CRUD API
+- [x] Agent Execution Engine
+- [x] Workspace & Project Management
+- [x] Dashboard UI - Agent list view and Execution history view
+
+- [ ] Workspace/project navigation (future)
 
 ## License
 

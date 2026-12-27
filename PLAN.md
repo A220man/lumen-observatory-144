@@ -66,7 +66,7 @@ Tests: `backend: all 6 workspace tests pass`
 Status: in_progress
 
 Acceptance:
-- Agent list view
-- Execution history view
-- Workspace/project navigation
+- Agent list view ✅ (frontend fetches and displays agent cards)
+- Execution history view ✅ (frontend fetches execution history from /api/v1/executions/, displays list with status and timestamps)
+- Workspace/project navigation (planned for future)
 

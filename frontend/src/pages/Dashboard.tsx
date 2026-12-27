@@ -21,11 +21,29 @@ interface AgentsListResponse {
   total: number
 }
 
+interface Execution {
+  id: string
+  status: string
+  output_payload: Record<string, any> | null
+  error_message: string | null
+  started_at: string | null
+  completed_at: string | null
+  created_at: string
+}
+
+interface ExecutionsListResponse {
+  items: Execution[]
+  total: number
+}
+
 export default function Dashboard() {
   const [health, setHealth] = useState<HealthResponse | null>(null)
   const [agents, setAgents] = useState<Agent[]>([])
   const [agentsLoading, setAgentsLoading] = useState(true)
   const [agentsError, setAgentsError] = useState<string | null>(null)
+  const [executions, setExecutions] = useState<Execution[]>([])
+  const [executionsLoading, setExecutionsLoading] = useState(true)
+  const [executionsError, setExecutionsError] = useState<string | null>(null)
 
   useEffect(() => {
     // Fetch health
@@ -55,9 +73,27 @@ export default function Dashboard() {
         setAgentsError(err.message || 'Failed to fetch agents')
         setAgentsLoading(false)
       })
+
+    // Fetch execution history
+    fetch('/api/v1/executions/')
+      .then(async res => {
+        if (!res.ok) {
+          const text = await res.text()
+          setExecutionsError(text || 'Failed to fetch executions')
+          setExecutionsLoading(false)
+          return
+        }
+        const data: ExecutionsListResponse = await res.json
+        setExecutions(data.items)
+        setExecutionsLoading(false)
+      })
+      .catch(err => {
+        setExecutionsError(err.message || 'Failed to fetch executions')
+        setExecutionsLoading(false)
+      })
   }, [])
 
-  if (agentsLoading && agents.length === 0) {
+  if (agentsLoading && agents.length === 0 || executionsLoading) {
     return (
       <div className="dashboard">
         <div className="dashboard-header">
@@ -180,10 +216,37 @@ export default function Dashboard() {
       </section>
 
       <section className="section">
-        <h2>Recent Activity</h2>
-        <div className="empty-state">
-          <p>No activity yet. Register your first agent to get started!</p>
-        </div>
+        <h2>Execution History</h2>
+        {executions.length > 0 ? (
+          <div className="execution-list">
+            {executions.map((exec) => (
+              <div
+                key={exec.id}
+                className="execution-card"
+                style={{
+                  borderLeft: '3px solid',
+                  borderLeftColor: exec.status === 'completed' ? '#10b981' : exec.status === 'failed' ? '#ef4444' : '#f59e0b',
+                }}
+              >
+                <div className="execution-info">
+                  <div className="execution-status">{exec.status}</div>
+                  <div className="execution-time">
+                    {exec.started_at ? new Date(exec.started_at).toLocaleDateString() : '—'}
+                  </div>
+                </div>
+                <div className="execution-output">
+                  {exec.output_payload && exec.output_payload.result
+                    ? `<div>Result: {exec.output_payload.result}</div>`
+                    : ''}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state">
+            <p>No executions yet. Register your first agent and run an execution to get started!</p>
+          </div>
+        )}
       </section>
     </div>
   )
