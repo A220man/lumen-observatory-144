@@ -26,6 +26,7 @@ class AgentResponse(AgentBase):
     id: UUID
     created_at: datetime
     updated_at: datetime
+    status: str
 
     model_config = ConfigDict(from_attributes=True)
 

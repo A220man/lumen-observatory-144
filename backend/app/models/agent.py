@@ -16,6 +16,7 @@ class Agent(Base):
     config = Column(JSON, nullable=False, default=dict)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+    status = Column(String(20), nullable=False, default='pending')
 
     __table_args__ = (
         Index("ix_agents_name_version", "name", "version"),
